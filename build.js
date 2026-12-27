@@ -1,13 +1,12 @@
 const fs = require("node:fs");
 const path = require("node:path");
+const { publishedStudies } = require("./case-study-publication.js");
 
 const rootDir = __dirname;
 const srcDir = path.join(rootDir, "src");
 const distDir = path.join(rootDir, "dist");
 
-const caseStudies = readJson(path.join(srcDir, "data", "case-studies.json")).caseStudies
-  .slice()
-  .sort((a, b) => a.weight - b.weight);
+const caseStudies = publishedStudies(readJson(path.join(srcDir, "data", "case-studies.json")).caseStudies);
 
 const headerTemplate = readText(path.join(srcDir, "templates", "header.html"));
 const footerTemplate = readText(path.join(srcDir, "templates", "footer.html"));
@@ -79,7 +78,7 @@ function buildPages() {
     let content = readText(contentPath);
 
     if (page.source === "index.html") {
-      content = content.replace("{{caseStudyCards}}", renderCaseStudyCards(caseStudies));
+      content = content.replace("{{casework}}", () => renderCasework(caseStudies));
     }
 
     const document = renderDocument(page, content, page.output);
@@ -225,6 +224,25 @@ function routeOf(output) {
 function markCurrentNavigation(header, route) {
   return header.replace(/<nav>[\s\S]*?<\/nav>/, (nav) =>
     nav.replace(new RegExp(`<a href="${route}"`), `<a href="${route}" aria-current="page"`));
+}
+
+// The home page shows the casework section only when there is something to show.
+function renderCasework(studies) {
+  if (studies.length === 0) return "";
+  return `
+<section id="casework">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">Casework</span>
+      <h2>The current portfolio</h2>
+      <p class="mute">Write-ups that show how the diagnostic approach is applied to a specific problem.</p>
+    </div>
+  </div>
+
+  <div class="grid">
+    ${renderCaseStudyCards(studies)}
+  </div>
+</section>`.trim();
 }
 
 function renderCaseStudyCards(studies) {

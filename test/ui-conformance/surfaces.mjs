@@ -5,6 +5,7 @@
 // declared here, so new controls cannot ship without a contract (ULI-A10).
 
 import { readFileSync } from "node:fs";
+import publication from "../../case-study-publication.js";
 
 export const STANDARD = Object.freeze({ id: "visual-engineering/UI-LAYOUT-INTERACTION", version: "1.0.0", source: "kemiller2002/visual-engineering@8da8fbc" });
 
@@ -33,9 +34,9 @@ const external = (id, name, href) =>
 const mail = (id, name, href) =>
   ({ id, control: link(name), kind: "mailto", destination: href, intent: `Compose mail to ${href.slice(7)}`, expectedOutcome: `href is ${href} (the mail client is outside the page; delivery is not claimed)` });
 
-// Case studies come from the same data file build.js renders.
-const CASE_STUDIES = Object.freeze(JSON.parse(readFileSync(new URL("../../src/data/case-studies.json", import.meta.url), "utf8"))
-  .caseStudies.map(({ slug, title, category }) => ({ slug, title, category })));
+// Published case studies come from the same data file and rule build.js uses.
+const CASE_STUDIES = Object.freeze(publication.publishedStudies(JSON.parse(readFileSync(new URL("../../src/data/case-studies.json", import.meta.url), "utf8")).caseStudies)
+  .map(({ slug, title, category }) => ({ slug, title, category })));
 
 export const ROUTES = Object.freeze([
   { id: "home", path: "/", current: "Home", heading: "AI made software faster. We’re engineering what makes it trustworthy." },
@@ -46,7 +47,8 @@ export const ROUTES = Object.freeze([
   ...CASE_STUDIES.map(study => ({ id: `case-${study.slug}`, path: `/case-studies/${study.slug}/`, heading: study.title, aliases: [`/case-studies/${study.slug}.html`] }))
 ]);
 
-const NEUTRAL = "/case-studies/concrete-forensics/";
+// A page outside the primary navigation, so every chrome link changes the URL.
+const NEUTRAL = "/404.html";
 
 // Header and footer render on every route (src/templates).
 const CHROME = Object.freeze([
@@ -101,7 +103,7 @@ export const SURFACES = Object.freeze([
     actions: [
       navigate("home-helixnote-chip", "HelixNote integrated ->", "/helixnote/", ROUTES[3].heading, "/"),
       navigate("home-book-session", "Book a working session", "/contact/", ROUTES[4].heading, "/"),
-      jump("home-see-work", "See the body of work", "#casework", "The current portfolio", "/"),
+      jump("home-see-work", "See what we build", "#services", "We built the parts everyone keeps hand-waving about", "/"),
       external("home-culinary", "Explore Echelon Foundry Culinary (opens in a new tab)", "https://culinary.echelonfoundry.com/"),
       navigate("home-explore-research", "Explore the research", "/research/", ROUTES[2].heading, "/"),
       ...researchLinks("home-research"),
@@ -114,7 +116,7 @@ export const SURFACES = Object.freeze([
       navigate("home-meet-founder", "Meet the founder", "/about/", ROUTES[1].heading, "/")
     ],
     groups: [
-      ...pairGroup("hero-actions", "ULI-L10", ["Book a working session", "See the body of work"], "Hero calls to action"),
+      ...pairGroup("hero-actions", "ULI-L10", ["Book a working session", "See what we build"], "Hero calls to action"),
       ...stackGroup("closing-actions", ["Start a diagnostic", "Meet the founder"], "Closing calls to action stack in the heading's side column")
     ]
   },

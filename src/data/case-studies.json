@@ -13,7 +13,8 @@
       "summary": "A residential structural failure investigation where Echelon Foundry used the Diagnostic Framework to uncover curing, slope, and workmanship pathologies hidden behind visible surface defects.",
       "weight": 1,
       "slug": "concrete-forensics",
-      "status": "published",
+      "status": "not-published",
+      "source": null,
       "thumbnail": "/assets/images/case-studies/concrete-forensics.jpg",
       "outcome": "Root causes proposed before destructive testing; remediation and verification plan referenced to ASTM standards."
     },
@@ -36,7 +37,8 @@
       "summary": "A review of a fintech platform that traced reconciliation errors to control gaps in data lineage and process ownership.",
       "weight": 2,
       "slug": "financial-platform-diagnostic",
-      "status": "published",
+      "status": "not-published",
+      "source": null,
       "thumbnail": "/assets/images/case-studies/financial-diagnostic.jpg",
       "outcome": "Root causes mapped; phased stabilization plan defined."
     },
@@ -59,7 +61,8 @@
       "summary": "An enterprise engineering analysis that identified architectural and cultural feedback loops throttling throughput, and led to a redesign of team boundaries and workload.",
       "weight": 3,
       "slug": "organizational-throughput",
-      "status": "published",
+      "status": "not-published",
+      "source": null,
       "thumbnail": "/assets/images/case-studies/organizational-throughput.jpg",
       "outcome": "Causal model of the slowdown; team boundaries and workload redesigned."
     },
@@ -82,7 +85,8 @@
       "summary": "A combined financial and technical due-diligence engagement where Echelon Foundry evaluated a high-velocity fintech platform, identifying material architectural and operational risks and recommending against the investment at the proposed valuation.",
       "weight": 4,
       "slug": "fintech-investment",
-      "status": "published",
+      "status": "not-published",
+      "source": null,
       "thumbnail": "/assets/images/case-studies/fintech-investment.jpg",
       "outcome": "Recommendation: do not proceed at the proposed valuation."
     }
