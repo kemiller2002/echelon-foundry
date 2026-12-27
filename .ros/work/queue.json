@@ -252,10 +252,10 @@
       "description": "Four case studies are published as client engagements with no recorded source. Unpublish them, keep their files, fail the build when a published study names no source, and remove outcome promises from the HelixNote copy.",
       "tags": [],
       "priority": "high",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-12-27T23:23:01.000Z",
-      "updatedAt": "2026-12-27T23:23:01.000Z",
+      "updatedAt": "2026-12-27T23:48:10.000Z",
       "createdBy": "claude-code",
       "createdByActor": {
         "kind": "agent",
