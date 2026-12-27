@@ -68,6 +68,8 @@ h1, h2 { font-family: var(--display); font-weight: 500; letter-spacing: -.035em;
 h1 { font-size: clamp(2.5rem, 8vw, 7.4rem); max-width: 12ch; }
 h2 { font-size: clamp(2.25rem, 4.8vw, 4.6rem); max-width: 16ch; }
 h3 { font-size: 1.2rem; line-height: 1.25; }
+/* Second-level headings that keep the card and step size, so heading order follows structure, not looks */
+.card-title, .case-body .case-step { font-family: var(--sans); font-weight: 700; font-size: 1.2rem; line-height: 1.25; letter-spacing: normal; max-width: none; }
 ul, ol { padding-left: 1.25rem; }
 li + li { margin-top: .45rem; }
 blockquote { margin: 2rem 0; padding: 1.5rem 0 1.5rem 2rem; border-left: 4px solid var(--ef-accent-primary); font-family: var(--display); font-size: 1.5rem; }
@@ -131,8 +133,8 @@ main > section:first-child { margin-top: 0; padding-top: var(--ef-space-page-top
 .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); border-top: 1px solid var(--ef-border-decorative); border-left: 1px solid var(--ef-border-decorative); }
 .pillars { counter-reset: pillar; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--ef-border-decorative); border-left: 1px solid var(--ef-border-decorative); }
 .card { min-width: 0; padding: clamp(1.25rem, 2.5vw, 2.25rem); border-right: 1px solid var(--ef-border-decorative); border-bottom: 1px solid var(--ef-border-decorative); background: var(--ef-surface-secondary); }
-.card h3 { max-width: 24ch; margin-bottom: .7rem; }
-.card p, .card-link { color: var(--ef-text-primary); }
+.card h3, .card .card-title { max-width: 24ch; margin-bottom: .7rem; }
+.card p, .card p a, .card-link { color: var(--ef-text-primary); }
 .card .card-kicker { color: var(--ef-forged-iron); }
 .card p:last-child { margin-bottom: 0; }
 .card-link { display: block; text-decoration: none; transition: background .18s; }
@@ -142,7 +144,7 @@ main > section:first-child { margin-top: 0; padding-top: var(--ef-space-page-top
 .list-inline { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0; padding: 0; list-style: none; }
 .list-inline li { padding: .2rem .45rem; border: 1px solid var(--ef-border-decorative); font-family: var(--mono); font-size: .63rem; }
 .callout { background: var(--ef-surface-inverse); color: var(--ef-text-inverse); }
-.callout h3, .callout p { color: var(--ef-text-inverse); }
+.callout h3, .callout .card-title, .callout p { color: var(--ef-text-inverse); }
 .separator { margin: 7rem 0; border: 0; border-top: 1px solid var(--ef-border-functional); }
 
 .page-intro { padding-bottom: clamp(3rem, 7vw, 7rem); border-bottom: 1px solid var(--ef-border-functional); }
@@ -166,7 +168,7 @@ main > section:first-child { margin-top: 0; padding-top: var(--ef-space-page-top
 .case-meta { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 3rem; }
 .case-body h1 { margin: 0 0 3rem; font-size: clamp(3rem, 7vw, 6.5rem); }
 .case-body h2 { margin: 4rem 0 1.3rem; font-size: 2.4rem; }
-.case-body h3 { margin: 2.5rem 0 .7rem; font-size: 1.3rem; }
+.case-body h3, .case-body .case-step { margin: 2.5rem 0 .7rem; font-size: 1.3rem; }
 .case-body p, .case-body li { max-width: 72ch; }
 .form-card { padding: clamp(1.25rem, 3vw, 2.5rem); border-right: 1px solid var(--ef-border-decorative); border-bottom: 1px solid var(--ef-border-decorative); }
 .contact-form label { display: block; margin-bottom: .4rem; font-size: .78rem; font-weight: 700; }
