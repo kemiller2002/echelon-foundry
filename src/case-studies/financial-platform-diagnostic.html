@@ -7,15 +7,15 @@ Echelon Foundry recognized a deeper problem: a fragmented control system where p
 
 <p>Using the <strong>Echelon Diagnostic Framework (EDF)</strong>, we reconstructed the platform's financial workflow end-to-end - from transaction ingestion to investor dashboard - to locate the true points of failure.</p>
 
-<h3>Step 1 - Understanding &amp; Domain Research</h3>
-<p>We began with an architectural and process audit, mapping every system that touched financial data: banking APIs, batch pipelines, warehouse transformations, and reporting layers.<br>
+<h2 class="case-step">Step 1 - Understanding &amp; Domain Research</h2>
+<p>We began with an architectural and process review, mapping every system that touched financial data: banking APIs, batch pipelines, warehouse transformations, and reporting layers.<br>
 Stakeholder interviews revealed inconsistent ownership of compliance checks and overlapping data models across engineering and finance.</p>
 
-<h3>Step 2 - Symptom Identification &amp; Pattern Recognition</h3>
+<h2 class="case-step">Step 2 - Symptom Identification &amp; Pattern Recognition</h2>
 <p>Transaction delays, mismatched totals, and repeated manual overrides were logged and categorized.<br>
 Patterns emerged: late-night data patching, redundant transformations, and ambiguous hand-offs between technical and accounting teams.</p>
 
-<h3>Step 3 - Mechanistic Analysis &amp; Causal Mapping</h3>
+<h2 class="case-step">Step 3 - Mechanistic Analysis &amp; Causal Mapping</h2>
 <p>We traced the symptom clusters to their mechanical origins:</p>
 <ul>
   <li><strong>Inconsistent schema propagation</strong> during ETL cycles.</li>
@@ -25,24 +25,20 @@ Patterns emerged: late-night data patching, redundant transformations, and ambig
 
 <p>These weren't isolated bugs - they were systemic manifestations of unclear control boundaries.</p>
 
-<h3>Step 4 - Pathology Classification</h3>
+<h2 class="case-step">Step 4 - Pathology Classification</h2>
 <p>Root causes fell into two dominant pathologies:</p>
 <ul>
   <li><strong>Process Pathology:</strong> fractured ownership and inconsistent validation checkpoints.</li>
   <li><strong>Architectural Pathology:</strong> absence of authoritative data lineage and event tracing.</li>
 </ul>
 
-<h3>Step 5 - Treatment &amp; Prevention Strategy</h3>
+<h2 class="case-step">Step 5 - Treatment &amp; Prevention Strategy</h2>
 <p>Echelon implemented a phased stabilization plan:</p>
 <ol>
   <li>Introduced immutable transaction logs with reconciliation checkpoints.</li>
   <li>Deployed schema governance and type enforcement across data pipelines.</li>
   <li>Re-aligned accountability between product, finance, and compliance teams through shared dashboards and SLA metrics.</li>
 </ol>
-
-<blockquote>
-  <p>Within weeks, reconciliation time dropped from hours to minutes, error rates declined sharply, and leadership regained confidence in their financial statements.</p>
-</blockquote>
 
 <h2>Key Deliverables</h2>
 <ul>
@@ -53,7 +49,7 @@ Patterns emerged: late-night data patching, redundant transformations, and ambig
 
 <h2>Outcome</h2>
 <blockquote>
-  <p>Systemic control restored; reporting accuracy improved; compliance and investor confidence re-established without a full re-platform.</p>
+  <p>Root causes identified across process and architecture, with a phased stabilization plan that did not require a full re-platform.</p>
 </blockquote>
 
 <p><strong>Created under the Echelon Diagnostic Framework - Precision insight for complex systems.</strong></p>

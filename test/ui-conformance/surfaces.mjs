@@ -51,7 +51,7 @@ const NEUTRAL = "/case-studies/concrete-forensics/";
 // Header and footer render on every route (src/templates).
 const CHROME = Object.freeze([
   jump("skip-link", "Skip to main content", "#main-content", null, "/about/"),
-  navigate("brand-home", "Echelon / Foundry", "/", ROUTES[0].heading, NEUTRAL),
+  navigate("brand-home", "Echelon Foundry", "/", ROUTES[0].heading, NEUTRAL),
   navigate("nav-home", "Home", "/", ROUTES[0].heading, NEUTRAL),
   navigate("nav-about", "About", "/about/", ROUTES[1].heading, NEUTRAL),
   navigate("nav-research", "Research", "/research/", ROUTES[2].heading, NEUTRAL),
@@ -127,6 +127,7 @@ export const SURFACES = Object.freeze([
   {
     id: "helixnote", path: "/helixnote/", kind: "marketing",
     actions: [
+      external("helixnote-product-site", "Visit the HelixNote product site (opens in a new tab)", "https://helixnote.com/"),
       navigate("helixnote-discuss", "Discuss HelixNote", "/contact/", ROUTES[4].heading, "/helixnote/"),
       navigate("helixnote-apply", "Apply it to your domain", "/contact/", ROUTES[4].heading, "/helixnote/")
     ],
@@ -135,6 +136,7 @@ export const SURFACES = Object.freeze([
   {
     id: "contact", path: "/contact/", kind: "marketing",
     actions: [
+      mail("contact-email", "Email Kevin at kevin@echelonfoundry.com", "mailto:kevin@echelonfoundry.com"),
       { id: "contact-send", control: { role: "button", name: "Send" }, kind: "form", intent: "Submit the inquiry to the inquiry worker", expectedOutcome: "Sending state while pending; on success the status reads the received message and the form clears; on failure the error is shown, entries are kept and the form can be resubmitted", resetStrategy: "Reload /contact/; the worker endpoint is intercepted in tests so no real inquiry is sent" }
     ],
     groups: [

@@ -41,7 +41,7 @@ for (const width of CONTRACT_WIDTHS) {
         await page.goto(route.path);
         await expect(page.getByRole("heading", { level: 1 })).toHaveText(route.heading);
         await expectNoOverflow(page);
-        await expect(banner(page).getByRole("link", { name: "Echelon / Foundry", exact: true })).toBeVisible();
+        await expect(banner(page).getByRole("link", { name: "Echelon Foundry", exact: true })).toBeVisible();
         for (const name of NAV_NAMES) await expectLabelIntact(primaryNav(page).getByRole("link", { name, exact: true }));
         // Current location is announced in the primary navigation (wayfinding).
         await expect(primaryNav(page).locator("[aria-current=page]")).toHaveCount(route.current ? 1 : 0);
