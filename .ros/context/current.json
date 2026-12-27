@@ -4,7 +4,7 @@
   "repository": "echelon-foundry",
   "actor": "anthropic/claude-code",
   "startedAt": "2026-10-06T12:27:25.703Z",
-  "updatedAt": "2026-12-27T21:41:33.000Z",
+  "updatedAt": "2026-12-27T21:41:36.000Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -508,13 +508,43 @@
     {
       "id": "WI-0010",
       "type": "task",
-      "state": "active",
-      "semanticState": "active",
-      "evidence": [],
-      "updatedAt": "2026-12-27T21:41:33.000Z",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "build.js"
+        },
+        {
+          "type": "tests",
+          "path": "test/site-content.test.js"
+        }
+      ],
+      "updatedAt": "2026-12-27T21:41:36.000Z",
       "telemetryExecutionIds": [
         "EXE-20261227T214133836Z-fd471744"
-      ]
+      ],
+      "latestCheckpoint": {
+        "id": "2367d38da663d82af5f7d7dd",
+        "recordedAt": "2026-12-27T21:41:36.000Z",
+        "executionId": "EXE-20261227T214133836Z-fd471744",
+        "repository": "echelon-foundry",
+        "branch": "claude/site-claims-and-seo",
+        "commit": "241856ae8c0af833edacd1f100d90536ee05d535",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/echelon-foundry"
+        },
+        "remoteBranch": "claude/site-claims-and-seo",
+        "remoteCommit": "241856ae8c0af833edacd1f100d90536ee05d535",
+        "summary": "Remove outcome figures without a source and fix search basics: applied and pushed",
+        "nextAction": "Complete",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-12-27T21:41:36.000Z"
     }
   ]
 }

@@ -231,10 +231,10 @@
       "description": "Case-study and biography figures no available record supports are removed; page titles, descriptions, canonical addresses and heading order are fixed.",
       "tags": [],
       "priority": "medium",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-12-27T21:41:33.000Z",
-      "updatedAt": "2026-12-27T21:41:33.000Z",
+      "updatedAt": "2026-12-27T21:41:36.000Z",
       "createdBy": "claude-code",
       "createdByActor": {
         "kind": "agent",
